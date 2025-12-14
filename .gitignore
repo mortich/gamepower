@@ -1,0 +1,13 @@
+# Node / tooling
+node_modules/
+.env
+
+# Local config
+email-config.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python HTTP server cache
+__pycache__/

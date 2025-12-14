@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата - GamePower</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .payment-processing {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+        
+        .payment-card {
+            background: #1a1f3a;
+            border: 2px solid #00D4FF;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            animation: slideUp 0.5s ease-in-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .payment-status {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #00D4FF;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .amount {
+            font-size: 2rem;
+            color: #FF006E;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .payment-method-display {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #00D4FF;
+        }
+        
+        .payment-method-display i {
+            color: #00D4FF;
+            margin-right: 10px;
+        }
+        
+        .success-message {
+            color: #00FF88;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .order-details {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #FF006E;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body style="background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%); color: #fff;">
+    <nav class="navbar navbar-expand-lg" style="background: rgba(26, 31, 58, 0.95); border-bottom: 1px solid #00D4FF;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html" style="color: #00D4FF; font-size: 1.5rem;">
+                <i class="fas fa-gamepad me-2"></i>GamePower
+            </a>
+        </div>
+    </nav>
+
+    <div class="payment-processing">
+        <div class="payment-card" id="paymentContainer">
+            <div class="payment-status">
+                <div class="spinner"></div>
+            </div>
+            <h3 style="color: #00D4FF; margin-bottom: 20px;">Обробка платежу...</h3>
+            <p style="color: #B0E0E6; font-size: 1.1rem;">Будь ласка, не закривайте цю сторінку</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="catalog-data.js"></script>
+    <script>
+        // Імітація обробки платежу
+        setTimeout(function() {
+            completePayment();
+        }, 3000);
+
+        function completePayment() {
+            const paymentData = JSON.parse(localStorage.getItem("gamepower_payment_pending"));
+            const cart = JSON.parse(localStorage.getItem("gamepower_cart")) || [];
+            
+            const container = document.getElementById("paymentContainer");
+            
+            // Успішна оплата (90% ймовірність)
+            const isSuccess = Math.random() < 0.9;
+            
+            if (isSuccess) {
+                // Створити замовлення
+                const order = {
+                    id: Math.floor(Math.random() * 1000000),
+                    date: new Date().toLocaleString("uk-UA"),
+                    items: cart,
+                    status: "paid",
+                    paymentMethod: paymentData.method,
+                    amount: paymentData.amount,
+                    paymentDate: new Date().toLocaleString("uk-UA")
+                };
+                
+                let orders = JSON.parse(localStorage.getItem("gamepower_orders")) || [];
+                orders.push(order);
+                localStorage.setItem("gamepower_orders", JSON.stringify(orders));
+                localStorage.removeItem("gamepower_cart");
+                localStorage.removeItem("gamepower_payment_pending");
+                
+                // Показати успіх
+                container.innerHTML = `
+                    <div class="payment-status">
+                        <i class="fas fa-check-circle" style="color: #00FF88; animation: pulse 2s infinite;"></i>
+                    </div>
+                    <h3 style="color: #00FF88; margin-bottom: 20px;">ПЛАТІЖ УСПІШНИЙ!</h3>
+                    <p class="success-message">Ваше замовлення прийнято</p>
+                    <div class="payment-method-display">
+                        ${getPaymentMethodIcon(paymentData.method)}
+                        ${getPaymentMethodName(paymentData.method)}
+                    </div>
+                    <div class="amount">₴${paymentData.amount.toLocaleString("uk-UA")}</div>
+                    <div class="order-details">
+                        <p class="mb-2"><strong>Номер замовлення:</strong> <span style="color: #FF006E;">#${order.id}</span></p>
+                        <p class="mb-2"><strong>Дата:</strong> ${order.paymentDate}</p>
+                        <p class="mb-2"><strong>Статус:</strong> <span style="color: #00FF88;">✓ Оплачено</span></p>
+                        <p class="mb-0"><strong>Позиції:</strong> ${order.items.length} товарів</p>
+                    </div>
+                    <button onclick="window.location.href='index.html'" class="btn btn-info w-100 mt-4">
+                        <i class="fas fa-home me-2"></i>На головну сторінку
+                    </button>
+                `;
+            } else {
+                // Помилка платежу
+                localStorage.removeItem("gamepower_payment_pending");
+                
+                container.innerHTML = `
+                    <div class="payment-status">
+                        <i class="fas fa-times-circle" style="color: #FF006E;"></i>
+                    </div>
+                    <h3 style="color: #FF006E; margin-bottom: 20px;">ПОМИЛКА ПЛАТЕЖУ</h3>
+                    <p style="color: #B0E0E6; margin-bottom: 20px;">На жаль, платіж не було оброблено.</p>
+                    <p style="color: #B0E0E6; margin-bottom: 30px;">Будь ласка, перевірте дані вашої карти і спробуйте ще раз.</p>
+                    <div style="background: rgba(255, 0, 110, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 3px solid #FF006E;">
+                        <small style="color: #FF006E;">Код помилки: ${Math.floor(Math.random() * 9000) + 1000}</small>
+                    </div>
+                    <button onclick="window.location.href='checkout.html'" class="btn btn-danger w-100">
+                        <i class="fas fa-arrow-left me-2"></i>Повернутися до оплати
+                    </button>
+                `;
+            }
+        }
+        
+        function getPaymentMethodIcon(method) {
+            const icons = {
+                'card': '<i class="fas fa-credit-card"></i>',
+                'mono': '<i class="fas fa-mobile-alt"></i>'
+            };
+            return icons[method] || '<i class="fas fa-wallet"></i>';
+        }
+        
+        function getPaymentMethodName(method) {
+            const names = {
+                'card': 'Оплата карткою (Visa/Mastercard)',
+                'mono': 'Оплата Mono/Apple Pay/Google Pay'
+            };
+            return names[method] || 'Онлайн платіж';
+        }
+    </script>
+    <style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</body>
+</html>

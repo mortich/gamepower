@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опис товару - GamePower</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" style="border-bottom: 3px solid #00D4FF;">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-gamepad me-2" style="font-size: 1.8rem; color: #00D4FF;"></i>
+                <span class="fw-bold" style="color: #00D4FF; font-size: 1.4rem; text-shadow: 0 0 10px #00D4FF;">GamePower</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Головна</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Про нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="delivery.html">Доставка</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-4">
+        <div class="container">
+            <div class="row">
+                <!-- Product Details -->
+                <div class="col-lg-8">
+                    <!-- Main Image (placeholder) -->
+                    <div class="mb-4">
+                        <img src="placeholder-product.svg" alt="Фото товару у розробці" id="mainGalleryImg" class="img-fluid rounded-3" style="height: 500px; object-fit: cover; width: 100%;">
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="mb-5">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h2 id="productTitle" class="fw-bold mb-2">Назва товару</h2>
+                                <p id="productLocation" class="text-secondary mb-1">
+                                    <i class="fas fa-map-marker-alt me-2"></i>
+                                </p>
+                                <p id="productDate" class="text-secondary mb-1">
+                                    <i class="fas fa-calendar me-2"></i>
+                                </p>
+                            </div>
+                            <button class="btn btn-outline-danger btn-lg">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-light rounded-3 p-4 mb-4">
+                            <h5 class="fw-bold mb-3">Опис товару</h5>
+                            <p id="productDescription" class="mb-3">Опис товару тимчасово приховано.</p>
+                            <div id="productSpecs" class="mb-0">Характеристики доступні за запитом.</div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery (placeholders) -->
+                    <div class="mb-5">
+                        <h5 class="fw-bold mb-3">Галерея зображень</h5>
+                        <div class="gallery-container">
+                            <div class="gallery-main mb-3">
+                                <img src="placeholder-product.svg" id="mainGalleryImg" alt="Основне фото (плейсхолдер)" class="img-fluid rounded-3" style="width: 100%; height: 400px; object-fit: cover;">
+                            </div>
+                            <div class="gallery-thumbs">
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <img src="placeholder-product.svg" alt="Фото 1 (плейсхолдер)" class="img-fluid rounded-2 gallery-item" style="cursor: pointer; transition: all 0.3s ease; width: 100%; height: 120px; object-fit: cover; border: 3px solid #667eea;">
+                                    </div>
+                                    <div class="col-4">
+                                        <img src="placeholder-product.svg" alt="Фото 2 (плейсхолдер)" class="img-fluid rounded-2 gallery-item" style="cursor: pointer; transition: all 0.3s ease; width: 100%; height: 120px; object-fit: cover;">
+                                    </div>
+                                    <div class="col-4">
+                                        <img src="placeholder-product.svg" alt="Фото 3 (плейсхолдер)" class="img-fluid rounded-2 gallery-item" style="cursor: pointer; transition: all 0.3s ease; width: 100%; height: 120px; object-fit: cover;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Views Count -->
+                    <div class="bg-light rounded-3 p-4">
+                        <p class="text-secondary mb-0">
+                            <i class="fas fa-eye me-2"></i>
+                            <strong>2,547</strong> переглядів
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sidebar - Seller Info & Contact -->
+                <div class="col-lg-4 ps-lg-4">
+                    <!-- Price Card -->
+                    <div class="card border-0 shadow-sm rounded-3 mb-4 sticky-top" style="top: 80px;">
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <h3 id="productPrice" class="text-danger fw-bold display-6">— ₴</h3>
+                            </div>
+
+                            <div class="d-grid gap-2 mb-3">
+                                <button class="btn btn-primary btn-lg">
+                                    <i class="fas fa-comment me-2"></i>Написати повідомлення
+                                </button>
+                                <button class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-phone me-2"></i>+38 (067) 123-45-67
+                                </button>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="sharePhone">
+                                <label class="form-check-label" for="sharePhone">
+                                    Поділитися контактом продавця
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seller Info -->
+                    <div class="card border-0 shadow-sm rounded-3 mb-4">
+                        <div class="card-body p-4">
+                            <h6 class="card-title fw-bold mb-4">Інформація про продавця</h6>
+
+                            <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="Профіль" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Ольга Петренко</h6>
+                                    <p class="text-secondary small mb-0">Користувач з 2020 року</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <p class="text-secondary small mb-1">
+                                    <i class="fas fa-star text-warning me-2"></i>
+                                    <strong>4.8</strong> з 5 (42 відгуки)
+                                </p>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-warning" style="width: 96%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <p class="text-secondary small mb-1">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    95% позитивних відгуків
+                                </p>
+                                <p class="text-secondary small mb-0">
+                                    <i class="fas fa-clock me-2"></i>
+                                    Відповідає протягом 2 годин
+                                </p>
+                            </div>
+
+                            <a href="#" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-store me-2"></i>Його об'яви
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Safety Tips -->
+                    <div class="alert alert-info rounded-3" role="alert">
+                        <h6 class="alert-heading fw-bold mb-2">
+                            <i class="fas fa-shield-alt me-2"></i>Поради безпеки
+                        </h6>
+                        <small>
+                            <ul class="mb-0 ps-3">
+                                <li>Зустрічайтеся на публічному місці</li>
+                                <li>Перевірте товар до оплати</li>
+                                <li>Не передавайте гроші заранее</li>
+                                <li>Розповідайте близьким про зустріч</li>
+                            </ul>
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Similar Listings -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-4">Схожі об'яви</h4>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <a href="#" class="listing-card text-decoration-none">
+                        <div class="listing-image">
+                            <img src="placeholder-product.svg" alt="Плейсхолдер товара">
+                            <div class="listing-price">35 000 грн</div>
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold text-dark mb-2">MacBook Pro 16" 2023</h6>
+                            <p class="text-secondary small mb-2">
+                                <i class="fas fa-map-marker-alt me-2"></i>Київ, Голосіївський р-н
+                            </p>
+                            <div class="d-flex justify-content-between text-secondary small">
+                                <span><i class="fas fa-clock me-1"></i>5 годин тому</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <a href="#" class="listing-card text-decoration-none">
+                        <div class="listing-image">
+                            <img src="placeholder-product.svg" alt="Плейсхолдер товара">
+                            <div class="listing-price">18 900 грн</div>
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold text-dark mb-2">ASUS ROG Gaming</h6>
+                            <p class="text-secondary small mb-2">
+                                <i class="fas fa-map-marker-alt me-2"></i>Київ, Шевченківський р-н
+                            </p>
+                            <div class="d-flex justify-content-between text-secondary small">
+                                <span><i class="fas fa-clock me-1"></i>1 день тому</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <a href="#" class="listing-card text-decoration-none">
+                        <div class="listing-image">
+                            <img src="placeholder-product.svg" alt="Плейсхолдер товара">
+                            <div class="listing-price">8 500 грн</div>
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold text-dark mb-2">Lenovo ThinkPad X1 Carbon</h6>
+                            <p class="text-secondary small mb-2">
+                                <i class="fas fa-map-marker-alt me-2"></i>Київ, Оболонський р-н
+                            </p>
+                            <div class="d-flex justify-content-between text-secondary small">
+                                <span><i class="fas fa-clock me-1"></i>3 дні тому</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-2">
+                    <i class="fas fa-gamepad" style="font-size: 2rem; color: #00D4FF; opacity: 0.7;"></i>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">Для продавців</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary">Розмістити ПК</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Мої товари</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Мої чати</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">Для покупців</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary">Пошук</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Вибране</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Історія</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">Про нас</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary">Про сайт</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Контакти</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Умови</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">Соціальні мережі</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <p class="text-center text-secondary mb-0">© 2024 GamePower™ • Усі права захищені.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Dynamic fill: read ?id= and populate fields from products
+        (function(){
+            function getQueryParam(name){
+                const params = new URLSearchParams(window.location.search);
+                return params.get(name);
+            }
+
+            const id = parseInt(getQueryParam('id')) || null;
+            if(!id) return;
+
+            const product = (window.products || []).find(p => p.id === id);
+            if(!product) return;
+
+            // Title / location / date
+            document.getElementById('productTitle').textContent = product.name || 'Товар';
+            document.getElementById('productLocation').innerHTML = '<i class="fas fa-map-marker-alt me-2"></i>' + (product.location || '');
+            document.getElementById('productDate').innerHTML = '<i class="fas fa-calendar me-2"></i>' + new Date().toLocaleDateString('uk-UA');
+
+            // Price
+            document.getElementById('productPrice').textContent = '₴' + (product.price ? product.price.toLocaleString('uk-UA') : '—');
+
+            // Description
+            document.getElementById('productDescription').textContent = product.description || '';
+
+            // Specs
+            const specsEl = document.getElementById('productSpecs');
+            if(product.specs){
+                specsEl.innerHTML = '';
+                for(const k in product.specs){
+                    const val = product.specs[k];
+                    const p = document.createElement('p');
+                    p.className = 'mb-1';
+                    p.textContent = (k.charAt(0).toUpperCase() + k.slice(1)) + ': ' + val;
+                    specsEl.appendChild(p);
+                }
+            }
+
+            // Main image (use placeholder if none)
+            const mainImg = document.getElementById('mainGalleryImg');
+            if(product.image){
+                mainImg.src = product.image;
+            } else {
+                mainImg.src = 'placeholder-product.svg';
+            }
+        })();
+    </script>
+</body>
+</html>

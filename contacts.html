@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти - GamePower</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body style="background: #0a0e27;">
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" style="border-bottom: 3px solid #00D4FF;">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-gamepad me-2" style="color: #00D4FF;"></i>
+                <span style="color: #00D4FF; font-weight: bold;">GamePower</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <h1 style="color: #00D4FF; text-shadow: 0 0 20px #00D4FF;" class="text-center mb-5">КОНТАКТИ</h1>
+
+            <div class="row">
+                <!-- Контактна інформація -->
+                <div class="col-lg-4 mb-4">
+                    <div style="background: #1a1f3a; border: 2px solid #00D4FF; border-radius: 10px; padding: 20px; margin-bottom: 20px;">
+                        <h5 class="fw-bold mb-3" style="color: #00D4FF;">ТЕЛЕФОН</h5>
+                        <p style="color: #B0E0E6; font-size: 1.1rem;">
+                            <a href="tel:+380971234567" style="color: #00FF88; text-decoration: none;">+380 97 123 45 67</a>
+                        </p>
+                    </div>
+
+                    <div style="background: #1a1f3a; border: 2px solid #FF006E; border-radius: 10px; padding: 20px; margin-bottom: 20px;">
+                        <h5 class="fw-bold mb-3" style="color: #FF006E;">EMAIL</h5>
+                        <p style="color: #B0E0E6; font-size: 1.1rem;">
+                            <a href="mailto:support@gamepower.ua" style="color: #00FF88; text-decoration: none;">support@gamepower.ua</a>
+                        </p>
+                    </div>
+
+                    <div style="background: #1a1f3a; border: 2px solid #00FF88; border-radius: 10px; padding: 20px; margin-bottom: 20px;">
+                        <h5 class="fw-bold mb-3" style="color: #00FF88;">АДРЕСА</h5>
+                        <p style="color: #B0E0E6;">
+                            вул. Лукіянівська, 36<br>
+                            м. Київ, 03150, Україна
+                        </p>
+                    </div>
+
+                    <div style="background: #1a1f3a; border: 2px solid #00D4FF; border-radius: 10px; padding: 20px;">
+                        <h5 class="fw-bold mb-3" style="color: #00D4FF;">ГОДИНИ РОБОТИ</h5>
+                        <p style="color: #B0E0E6;">
+                            <strong>Пн-Пт:</strong> 09:00 - 18:00<br>
+                            <strong>Сб:</strong> 10:00 - 17:00<br>
+                            <strong>Нд:</strong> 11:00 - 16:00
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Форма -->
+                <div class="col-lg-8">
+                    <div style="background: #1a1f3a; border: 2px solid #FF006E; border-radius: 10px; padding: 30px;">
+                        <h5 class="fw-bold mb-4" style="color: #FF006E;">НАПИШІТЬ НАМ</h5>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label" style="color: #B0E0E6;">ПІБ *</label>
+                                <input type="text" class="form-control" required style="background: #0a0e27; border-color: #00D4FF; color: #00D4FF;">
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color: #B0E0E6;">Email *</label>
+                                    <input type="email" class="form-control" required style="background: #0a0e27; border-color: #00D4FF; color: #00D4FF;">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color: #B0E0E6;">Телефон</label>
+                                    <input type="tel" class="form-control" style="background: #0a0e27; border-color: #00D4FF; color: #00D4FF;">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="color: #B0E0E6;">Тема *</label>
+                                <select class="form-select" required style="background: #0a0e27; border-color: #00D4FF; color: #00D4FF;">
+                                    <option value="">Виберіть тему...</option>
+                                    <option value="order">Питання щодо замовлення</option>
+                                    <option value="product">Питання щодо товару</option>
+                                    <option value="delivery">Питання щодо доставки</option>
+                                    <option value="complaint">Скарга</option>
+                                    <option value="other">Інше</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="color: #B0E0E6;">Повідомлення *</label>
+                                <textarea class="form-control" rows="5" required style="background: #0a0e27; border-color: #00D4FF; color: #00D4FF;"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-info w-100">
+                                <i class="fas fa-paper-plane me-2"></i>ВІДПРАВИТИ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Соціальні мережі -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h5 class="fw-bold text-center mb-4" style="color: #00D4FF;">СЛІДІТЬ ЗА НАМИ</h5>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="#" class="btn btn-outline-info rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-info rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-info rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-info rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-twitch"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-info rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light py-5 mt-5" style="border-top: 3px solid #00D4FF;">
+        <div class="container text-center">
+            <p style="color: #00D4FF !important;">© 2024 GamePower™</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Дякуємо за повідомлення! Ми відповімо вам найскоріше.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>

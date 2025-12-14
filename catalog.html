@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог ігрових ПК - GamePower</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body style="background: #0a0e27;">
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" style="border-bottom: 3px solid #00D4FF;">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-gamepad me-2" style="font-size: 1.8rem; color: #00D4FF;"></i>
+                <span class="fw-bold" style="color: #00D4FF; font-size: 1.4rem; text-shadow: 0 0 10px #00D4FF;">GamePower</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Головна</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="catalog.html">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Про нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="delivery.html">Доставка</a></li>
+                </ul>
+                <div class="ms-auto d-flex gap-2 align-items-center">
+                    <a href="cart.html" class="btn btn-outline-info btn-sm position-relative">
+                        <i class="fas fa-shopping-cart me-2"></i>Кошик
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" id="cartBadge" style="background: #FF006E; display: none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container-fluid px-4">
+            <h1 class="mb-5" style="color: #00D4FF; text-shadow: 0 0 20px #00D4FF;">КАТАЛОГ ІГРОВИХ ПК</h1>
+
+            <!-- Categories -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="d-flex gap-3 flex-wrap">
+                        <button class="btn btn-outline-info category-btn active" data-category="all">
+                            <i class="fas fa-gamepad me-2"></i>Усі ПК
+                        </button>
+                        <button class="btn btn-outline-info category-btn" data-category="gaming">
+                            <i class="fas fa-fire me-2"></i>GAMING SERIES
+                        </button>
+                        <button class="btn btn-outline-info category-btn" data-category="professional">
+                            <i class="fas fa-briefcase me-2"></i>PROFESSIONAL
+                        </button>
+                        <button class="btn btn-outline-info category-btn" data-category="workstation">
+                            <i class="fas fa-cube me-2"></i>WORKSTATION
+                        </button>
+                        <button class="btn btn-outline-info category-btn" data-category="streaming">
+                            <i class="fas fa-broadcast-tower me-2"></i>STREAMING
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters & Search -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: #1a1f3a; border-color: #00D4FF; color: #00D4FF;">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Пошук по назві..." 
+                            style="background: #1a1f3a; border-color: #00D4FF; color: #00D4FF;">
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <select class="form-select" id="sortSelect" style="background: #1a1f3a; border-color: #00D4FF; color: #00D4FF;">
+                        <option value="price-low">Ціна: низька → висока</option>
+                        <option value="price-high">Ціна: висока → низька</option>
+                        <option value="name">За назвою (А-Я)</option>
+                        <option value="newest">Найновіші</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row" id="productsGrid">
+                <!-- Будуть інжектовані товари через JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5" style="border-top: 3px solid #00D4FF;">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-2">
+                    <i class="fas fa-gamepad" style="font-size: 2rem; color: #00D4FF; opacity: 0.7;"></i>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3" style="color: #00D4FF;">КАТЕГОРІЇ</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary">Gaming Series</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Professional</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Workstation</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3" style="color: #00D4FF;">ПОКУПЦЕВІ</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="delivery.html" class="text-decoration-none text-secondary">Доставка</a></li>
+                        <li><a href="faq.html" class="text-decoration-none text-secondary">FAQ</a></li>
+                        <li><a href="cart.html" class="text-decoration-none text-secondary">Кошик</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3" style="color: #00D4FF;">КОМПАНІЯ</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-decoration-none text-secondary">Про нас</a></li>
+                        <li><a href="contacts.html" class="text-decoration-none text-secondary">Контакти</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary">Блог</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3" style="color: #00D4FF;">СОЦІАЛЬНІ</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-secondary"><i class="fab fa-twitch"></i> Twitch</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary"><i class="fab fa-youtube"></i> YouTube</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary"><i class="fab fa-discord"></i> Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <p class="text-center text-secondary mb-0" style="color: #00D4FF !important;">© 2024 GamePower™ • Топові комп'ютери для королів естетики!</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="catalog-data.js"></script>
+    <script src="catalog.js"></script>
+</body>
+</html>

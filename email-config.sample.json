@@ -1,0 +1,9 @@
+{
+  "emailEnabled": false,
+  "emailjs": {
+    "serviceID": "your_service_id",
+    "templateID": "your_template_id",
+    "userID": "your_public_key"
+  },
+  "toEmail": "your@store.email"
+}
